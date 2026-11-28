@@ -1,27 +1,116 @@
-# Ex0821
+# LetterGrid – Code & Payment Tracker
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 13.1.2.
+An Angular application that combines a random character-grid generator, a time-based numeric code and a simple payment-record tracker.
 
-## Development server
+The application generates a 10×10 grid of random letters. Users can select a preferred character, view the generated code and associate payment records with that code. Payment records are stored in the browser's local storage.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+## Features
 
-## Code scaffolding
+### Character grid and code generation
+- Generates a 10×10 grid populated with random lowercase letters.
+- Allows users to select a preferred character.
+- Regenerates the grid with the selected character incorporated.
+- Calculates a numeric code using character occurrences and the current seconds value.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+### Payment tracking
+- Add payment descriptions and values.
+- Associate each payment with the currently displayed code.
+- Record the date of each payment.
+- Display previously saved payment records.
+- Delete stored payment records.
 
-## Build
+### Data persistence
+- Uses browser `localStorage` to retain payment records between sessions.
+- No backend or database is currently required.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Technology stack
 
-## Running unit tests
+- **Angular 13.1.2**
+- **TypeScript**
+- **Angular Material**
+- **RxJS**
+- **HTML and CSS**
+- **Karma and Jasmine** for unit testing
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Project structure
 
-## Running end-to-end tests
+```text
+src/
+└── app/
+    ├── generator/
+    │   ├── generator.component.ts
+    │   ├── generator.component.html
+    │   └── generator.component.css
+    ├── payments/
+    │   ├── payment.model.ts
+    │   ├── payments.component.ts
+    │   ├── payments.component.html
+    │   └── payments.component.css
+    ├── shared_services/
+    │   └── shared.services.ts
+    ├── app.component.ts
+    └── app.module.ts
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Getting started
 
-## Further help
+### Prerequisites
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- Node.js and npm versions compatible with Angular 13
+- Angular CLI 13.1.2 (or use the project's local CLI through npm scripts)
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/LuisGonzaga/Ex0821.git
+cd Ex0821
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+### Run the application
+
+```bash
+npm start
+```
+
+Open [http://localhost:4200](http://localhost:4200) in your browser.
+
+### Build
+
+```bash
+npm run build
+```
+
+### Run unit tests
+
+```bash
+npm test
+```
+
+## Implementation notes
+
+The application is organised around two main Angular components:
+
+- `GeneratorComponent` handles the character grid, character selection and code display.
+- `PaymentsComponent` manages payment entries and their persistence.
+
+The `SharedServices` service contains the grid-generation and code-generation logic, as well as the local-storage operations.
+
+## Project status
+
+This is an earlier Angular project built with Angular 13.1.2. It demonstrates component-based UI development, service-based logic sharing, RxJS usage and browser-side data persistence.
+
+The project has not yet been upgraded to a current Angular version.
+
+## Author
+
+Luis Gonzaga
+
+- GitHub: https://github.com/LuisGonzaga
